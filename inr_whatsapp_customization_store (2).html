@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Corporateclick.in — INR Store with WhatsApp Orders</title>
+  <meta name="description" content="Simple INR-only ecommerce with WhatsApp checkout and customization options." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' font-size='64'%3ECC%3C/text%3E%3C/svg%3E">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter','ui-sans-serif','system-ui','sans-serif'] },
+        }
+      },
+      darkMode: 'media'
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 font-sans">
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-white/80 dark:bg-zinc-950/80 backdrop-blur border-b border-zinc-200 dark:border-zinc-800">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2 font-semibold text-lg">
+        <span class="inline-flex items-center justify-center h-8 w-8 rounded-lg bg-zinc-900 text-white dark:bg-white dark:text-zinc-900">CC</span>
+        Corporateclick.in
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm">
+        <a href="#products" class="hover:opacity-80">Shop</a>
+        <a href="#custom" class="hover:opacity-80">Customization</a>
+        <a href="#policies" class="hover:opacity-80">Policies</a>
+        <a href="#contact" class="hover:opacity-80">Contact</a>
+      </nav>
+      <button id="openCart" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-zinc-900 text-white dark:bg-white dark:text-zinc-900">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+        </svg>
+        Cart <span id="cartCount" class="text-xs opacity-80">(0)</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="bg-gradient-to-b from-blue-50 to-zinc-50 dark:from-zinc-900/40 dark:to-zinc-950">
+    <div class="max-w-6xl mx-auto px-4 py-12 grid md:grid-cols-2 gap-10 items-center">
+      <div class="space-y-5">
+        <span class="px-3 py-1 rounded-full border text-xs border-blue-200/60 dark:border-blue-300/20">INR‑only • WhatsApp Orders</span>
+        <h1 class="text-4xl md:text-5xl font-bold leading-tight">Premium <span class="bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-emerald-500">T‑Shirts & Hoodies</span></h1>
+        <p class="text-zinc-600 dark:text-zinc-400">Simple ecommerce in ₹ Rupees. Order via WhatsApp. <strong>Customization available</strong> on tees & hoodies for events, teams & corporate gifting.</p>
+        <div class="flex gap-3">
+          <a href="#products" class="px-5 py-3 rounded-xl bg-zinc-900 text-white dark:bg-white dark:text-zinc-900">Shop now</a>
+          <a href="#custom" class="px-5 py-3 rounded-xl border border-zinc-300 dark:border-zinc-700">Customization</a>
+        </div>
+      </div>
+      <div class="relative">
+        <div class="absolute -inset-6 rounded-3xl bg-gradient-to-tr from-blue-500/20 to-emerald-400/20 blur-2xl"></div>
+        <img class="relative rounded-3xl shadow-xl w-full h-[360px] object-cover" alt="Hero" src="images/3.png" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Customization banner -->
+  <section id="custom" class="max-w-6xl mx-auto px-4 pt-4">
+    <div class="rounded-2xl border border-emerald-300/40 bg-emerald-50 dark:bg-emerald-900/20 p-4 flex items-center gap-3">
+      <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-600 text-white">★</span>
+      <p class="text-sm"><strong>Customization available:</strong> add logos, names, or event branding. Share your requirements in checkout notes or WhatsApp.</p>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section id="products" class="max-w-6xl mx-auto px-4 py-10">
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="text-2xl font-semibold">Shop</h2>
+      <div class="text-sm text-zinc-500">All prices in INR (₹)</div>
+    </div>
+    <div class="grid md:grid-cols-4 gap-4 items-start">
+      <aside class="md:sticky md:top-20 space-y-4">
+        <div class="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800">
+          <div class="font-medium mb-2">Search</div>
+          <input id="q" class="w-full px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-transparent" placeholder="T‑Shirt, Hoodie..." />
+        </div>
+        <div class="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800">
+          <div class="font-medium mb-2">Category</div>
+          <div id="catFilters" class="flex flex-wrap gap-2"></div>
+        </div>
+        <div class="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800">
+          <div class="font-medium mb-2">Price</div>
+          <input id="priceMax" type="range" min="300" max="4000" value="2000" class="w-full" />
+          <div class="text-sm text-zinc-600 dark:text-zinc-400 mt-1">Up to ₹<span id="priceVal">2000</span></div>
+        </div>
+      </aside>
+
+      <main class="md:col-span-3">
+        <div id="grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+        <!-- Cart -->
+        <div class="mt-10">
+          <h3 class="text-xl font-semibold mb-3">Cart</h3>
+          <div id="cart" class="space-y-3"></div>
+          <div class="mt-2">
+            <label class="text-sm text-zinc-600 dark:text-zinc-400">Customization notes (optional)</label>
+            <textarea id="notes" class="w-full mt-1 px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-transparent h-24" placeholder="e.g., Print front logo in white, size L x 20 pcs"></textarea>
+          </div>
+          <div class="flex items-center justify-between font-semibold mt-3">
+            <span>Subtotal</span><span id="subtotal">₹0</span>
+          </div>
+          <div class="mt-3 flex gap-2">
+            <a id="waBtn" target="_blank" class="px-4 py-2 rounded-xl bg-emerald-600 text-white">Order on WhatsApp</a>
+            <button id="clearCart" class="px-4 py-2 rounded-xl border border-zinc-300 dark:border-zinc-700">Clear cart</button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- Policies & Contact -->
+  <section id="policies" class="max-w-6xl mx-auto px-4 py-10">
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 p-6 bg-white dark:bg-zinc-900">
+        <h4 class="font-semibold mb-2">Refund Policy</h4>
+        <p class="text-sm text-zinc-600 dark:text-zinc-400">Refunds for defective/damaged items reported within 2 days of delivery. Provide order ID and photos for quick resolution. Refunds are processed within 7 business days to original method.</p>
+      </div>
+      <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 p-6 bg-white dark:bg-zinc-900">
+        <h4 class="font-semibold mb-2">Return Policy</h4>
+        <p class="text-sm text-zinc-600 dark:text-zinc-400">Returns not accepted.</p>
+      </div>
+      <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 p-6 bg-white dark:bg-zinc-900">
+        <h4 class="font-semibold mb-2">Privacy Policy</h4>
+        <p class="text-sm text-zinc-600 dark:text-zinc-400">We collect minimal personal data to process orders. Payment data is handled by secure third-party gateways. We never sell your data. Contact us to request deletion.</p>
+      </div>
+      <div id="contact" class="rounded-2xl border border-zinc-200 dark:border-zinc-800 p-6 bg-white dark:bg-zinc-900">
+        <h4 class="font-semibold mb-2">Contact</h4>
+        <p class="text-sm">WhatsApp: <a href="https://wa.me/919310079796" class="underline">+91 93100 79796</a></p>
+        <p class="text-sm">Email: <a class="underline" href="mailto:thebharat64@gmail.com">thebharat64@gmail.com</a></p>
+        <p class="text-sm">Business Hours: Mon–Sat, 10am–7pm</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="mt-2 border-t border-zinc-200 dark:border-zinc-800 py-8">
+    <div class="max-w-6xl mx-auto px-4 flex items-center justify-between text-sm">
+      <div class="flex items-center gap-2 font-semibold text-lg">
+        <span class="inline-flex items-center justify-center h-8 w-8 rounded-lg bg-zinc-900 text-white dark:bg-white dark:text-zinc-900">CC</span>
+        Corporateclick.in
+      </div>
+      <div class="text-zinc-500">© <span id="year"></span> Corporateclick.in</div>
+    </div>
+  </footer>
+
+  <script>
+    // Config
+    const WA_NUMBER = "919310079796"; // change to your WhatsApp number (international, no +)
+
+    // Products (edit freely)
+    const PRODUCTS = [
+      {
+        id: "tee-classic-black-140",
+        title: "100% Cotton Tee | Black | 140 GSM",
+        category: "T-Shirt",
+        price: 120,
+        image: "images/blackrn1.png",
+        gallery: [
+          "images/customisedblackrn.png",
+          "images/blackrn2.png"
+        ],
+        desc: ["100% cotton combed tshirt for your comfort, made with durability and zero shrinkage promises."],
+        colors: ["Black","White"],
+        sizes: ["M","L","XL","XXL","XXXL"],
+      },
+      {
+        id: "tee-classic-white-140",
+        title: "100% Cotton Tee | White | 140 GSM",
+        category: "T-Shirt",
+        price: 120,
+        image: "images/whitern2.png",
+        gallery: [
+          "images/customisedblackrn.png",
+          "images/blackrn2.png"
+        ],
+        desc: ["100% cotton combed tshirt for your comfort, made with durability and zero shrinkage promises."],
+        colors: ["Black","White"],
+        sizes: ["M","L","XL","XXL","XXXL"],
+      },
+      {
+        id: "tee-oversize-black-220",
+        title: "Oversize Tee | Black | 220-240 GSM",
+        category: "T-Shirt",
+        price: 275,
+        image: "images/oversizern1.png",
+        gallery: [
+          "https://images.unsplash.com/photo-1539533113208-6021fc53c8f3?q=80&w=1200&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1523381125252-345f77c2d455?q=80&w=1200&auto=format&fit=crop"
+        ],
+        desc: ["Cotton oversized t-shirt for your comfort and style to make your resemblence more premium and comfortable."],
+        colors: ["Black","White"],
+        sizes: ["M","L","L","XL","XXL","XXXL"],
+      },
+      {
+        id: "hoodie-fleece-360-GSM",
+        title: "Premium Fleece Hoodie | Black | 360 GSM",
+        category: "Hoodie",
+        price: 750,
+        image: "images/hoodieblack.png",
+        gallery: [
+          "https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=1200&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=1200&auto=format&fit=crop"
+        ],
+        desc: [" cotton hoodie made with 360 GSM fabric for perfect weather conditions during any season, made to look premium and comfortable."],
+        colors: ["Black","White"],
+        sizes: ["M","L","L","XL","XXL","XXXL"],
+      },
+      {
+        id: "tee-classic-black-180",
+        title: "100% Cotton Tee | Black | 180 GSM",
+        category: "T-shirt",
+        price: 150,
+        image: "images/blackrn2.png",
+        gallery: [
+        ],
+        desc: ["100% cotton tshirt with long lasting durable properties, making it a well knitted product for comfortable use."],
+        colors: ["Black","White","maroon"],
+        sizes: ["S","M","L","XL","XXL"],
+      },
+      {
+        id: "tee-classic-white-180",
+        title: "100% Cotton Tee | White | 180 GSM",
+        category: "T-shirt",
+        price: 150,
+        image: "images/whitern1.png",
+        gallery: [
+        ],
+        desc: ["100% cotton tshirt with long lasting durable properties, making it a well knitted product for comfortable use."],
+        colors: ["Black","White","maroon"],
+        sizes: ["S","M","L","XL","XXL"],
+      },
+      {
+        id: "tee-classic-black-160",
+        title: "100% Cotton Tee | Black |160 GSM",
+        category: "T-shirt",
+        price: 140,
+        image: "images/blackrn3.png",
+        gallery: [
+        ],
+        desc: ["100% cotton tshirt with long lasting durable properties, making it a well knitted product for comfortable use."],
+        colors: ["Black","White","maroon"],
+        sizes: ["S","M","L","XL","XXL"],
+      },
+      {
+        id: "tee-classic-white-160",
+        title: "100% Cotton Tee | White |160 GSM",
+        category: "T-shirt",
+        price: 140,
+        image: "images/whitern3.png",
+        gallery: [
+        ],
+        desc: ["100% cotton tshirt with long lasting durable properties, making it a well knitted product for comfortable use."],
+        colors: ["Black","White","maroon"],
+        sizes: ["S","M","L","XL","XXL"],
+      },
+      {
+        id: "100%-cotton-polo-black-220",
+        title: "100% Cotton Polo | Black |220 GSM",
+        category: "POLO",
+        price: 250,
+        image: "images/blackpolo1.png",
+        gallery: [
+        ],
+        desc: ["100% Cotton Polo T-shirt for best in quality Corporate use and comfort making it an ideal add-on in the office."],
+        colors: ["Black","White","maroon","Grey"],
+        sizes: ["S","M","L","XL","XXL"],
+      },
+      {
+        id: "100%-cotton-polo-white-220",
+        title: "100% Cotton Polo | White |220 GSM",
+        category: "POLO",
+        price: 250,
+        image: "images/whitepolo1.png",
+        gallery: [
+        ],
+        desc: ["100% Cotton Polo T-shirt for best in quality Corporate use and comfort making it an ideal add-on in the office."],
+        colors: ["Black","White","maroon","Grey"],
+        sizes: ["S","M","L","XL","XXL"],
+      },
+      {
+        id: "pc-matty-black-240",
+        title: "PC Matty Polo | Black | 240 GSM",
+        category: "POLO",
+        price: 225,
+        image: "images/blackpolo2.png",
+        gallery: [
+        ],
+        desc: ["PC Matty T-shirts for best efficiency and ultimate shine and durability, makes it cost friendly and promises zero shrinkage properties."],
+        colors: ["Black","White","maroon"],
+        sizes: ["S","M","L","XL","XXL"],
+      },
+      {
+        id: "pc-matty-white-240",
+        title: "PC Matty Polo | White | 240 GSM",
+        category: "POLO",
+        price: 225,
+        image: "images/whitepolo2.png",
+        gallery: [
+        ],
+        desc: ["PC Matty T-shirts for best efficiency and ultimate shine and durability, makes it cost friendly and promises zero shrinkage properties."],
+        colors: ["Black","White","maroon"],
+        sizes: ["S","M","L","XL","XXL"],
+      },
+    ];
+
+    // Helpers
+    const fmt = n => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(n);
+    const getCart = () => JSON.parse(localStorage.getItem('cc_cart_simple')||'[]');
+    const setCart = v => { localStorage.setItem('cc_cart_simple', JSON.stringify(v)); updateCartCount(); };
+
+    function updateCartCount(){
+      const c = getCart().reduce((s, it)=>s+it.qty, 0);
+      document.getElementById('cartCount').textContent = `(${c})`;
+    }
+
+    // Render filters + products
+    const grid = document.getElementById('grid');
+    const q = document.getElementById('q');
+    const priceMax = document.getElementById('priceMax');
+    const priceVal = document.getElementById('priceVal');
+    const catFilters = document.getElementById('catFilters');
+    const cats = [...new Set(PRODUCTS.map(p=>p.category))];
+    let activeCats = new Set();
+
+    cats.forEach(c => {
+      const b = document.createElement('button');
+      b.className = "px-3 py-1.5 rounded-lg border border-zinc-300 dark:border-zinc-700 text-sm";
+      b.textContent = c;
+      b.onclick = () => {
+        if (activeCats.has(c)) { activeCats.delete(c); b.classList.remove('bg-zinc-900','text-white','dark:bg-white','dark:text-zinc-900'); }
+        else { activeCats.add(c); b.classList.add('bg-zinc-900','text-white','dark:bg-white','dark:text-zinc-900'); }
+        render();
+      };
+      catFilters.appendChild(b);
+    });
+
+    function card(p){
+      const el = document.createElement('div');
+      el.className = "group rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden bg-white dark:bg-zinc-900 hover:shadow-xl transition";
+      el.innerHTML = `
+        <div class="relative">
+          <img src="${p.image}" alt="${p.title}" class="h-56 w-full object-cover" />
+          <div class="absolute top-3 left-3 px-2 py-0.5 text-xs rounded-full border border-zinc-300 dark:border-zinc-700">${p.category}</div>
+        </div>
+        <div class="p-4 space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="font-semibold line-clamp-2">${p.title}</h3>
+            <div class="font-semibold">${fmt(p.price)}</div>
+          </div>
+          <div class="flex gap-2">
+            <button data-id="${p.id}" class="add w-full mt-2 px-4 py-2 rounded-xl bg-zinc-900 text-white dark:bg-white dark:text-zinc-900">Add to cart</button>
+            <button data-id="${p.id}" class="view w-12 mt-2 rounded-xl border border-zinc-300 dark:border-zinc-700" title="Quick view">👁</button>
+          </div>
+        </div>`;
+      return el;
+    }
+
+    function render(){
+      grid.innerHTML = "";
+      const term = (q.value||"").toLowerCase();
+      const maxP = parseInt(priceMax.value,10);
+      PRODUCTS.filter(p => {
+        if (activeCats.size && !activeCats.has(p.category)) return false;
+        if (p.price > maxP) return false;
+        if (term && !(p.title.toLowerCase().includes(term) || p.category.toLowerCase().includes(term))) return false;
+        return true;
+      }).forEach(p => grid.appendChild(card(p)));
+
+      // attach listeners
+      grid.querySelectorAll('button.add').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = PRODUCTS.find(x=>x.id===btn.dataset.id);
+          const c = getCart();
+          const i = c.findIndex(x=>x.id===p.id);
+          if (i>=0) c[i].qty += 1; else c.push({id:p.id, qty:1});
+          setCart(c);
+          renderCart();
+        });
+      });
+      grid.querySelectorAll('button.view').forEach(btn => {
+        btn.addEventListener('click', () => openQuickView(btn.dataset.id));
+      });
+
+      priceVal.textContent = priceMax.value;
+      renderCart();
+    }
+    q.oninput = render;
+    priceMax.oninput = render;
+
+    // Quick view modal
+    const modal = document.createElement('div');
+    modal.className = "hidden fixed inset-0 z-50 items-center justify-center";
+    modal.innerHTML = `
+      <div class="absolute inset-0 bg-black/50" id="overlay"></div>
+      <div class="relative max-w-3xl w-[92%] md:w-[720px] rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xl overflow-hidden">
+        <div class="grid md:grid-cols-2 gap-0">
+          <div class="p-4"><img id="mImg" class="h-72 w-full object-cover rounded-xl" alt="Product"></div>
+          <div class="p-6 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <h3 id="mTitle" class="text-xl font-semibold"></h3>
+              <span id="mCat" class="px-2 py-0.5 text-xs rounded-full border border-zinc-300 dark:border-zinc-700"></span>
+            </div>
+            <div id="mPrice" class="text-emerald-600 font-semibold"></div>
+            <p class="text-sm text-zinc-600 dark:text-zinc-400">Customization available. Add notes in cart.</p>
+            <div class="pt-2">
+              <button id="mAdd" class="w-full px-4 py-3 rounded-xl bg-zinc-900 text-white dark:bg-white dark:text-zinc-900">Add to cart</button>
+            </div>
+          </div>
+        </div>
+        <button id="mClose" class="absolute top-2 right-2 px-3 py-1.5 rounded-lg border border-zinc-300 dark:border-zinc-700">Close</button>
+      </div>`;
+    document.body.appendChild(modal);
+    function openQuickView(id){
+      const p = PRODUCTS.find(x=>x.id===id);
+      modal.querySelector('#mImg').src = p.image;
+      modal.querySelector('#mTitle').textContent = p.title;
+      modal.querySelector('#mCat').textContent = p.category;
+      modal.querySelector('#mPrice').textContent = fmt(p.price);
+      modal.querySelector('#mAdd').onclick = ()=>{ 
+        const c = getCart();
+        const i = c.findIndex(x=>x.id===p.id);
+        if (i>=0) c[i].qty += 1; else c.push({id:p.id, qty:1});
+        setCart(c);
+        renderCart();
+      };
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    modal.querySelector('#mClose').onclick = ()=>{ modal.classList.add('hidden'); modal.classList.remove('flex'); };
+    modal.querySelector('#overlay').onclick = ()=>{ modal.classList.add('hidden'); modal.classList.remove('flex'); };
+
+    // Cart
+    const cartWrap = document.getElementById('cart');
+    const subtotalEl = document.getElementById('subtotal');
+    const notesEl = document.getElementById('notes');
+    function renderCart(){
+      const cart = getCart();
+      cartWrap.innerHTML = "";
+      if (!cart.length){
+        cartWrap.innerHTML = "<p class='text-zinc-500'>Cart is empty.</p>";
+        subtotalEl.textContent = fmt(0);
+        return;
+      }
+      let sub = 0;
+      cart.forEach(it => {
+        const p = PRODUCTS.find(x=>x.id===it.id);
+        if (!p) return;
+        sub += p.price * it.qty;
+        const row = document.createElement('div');
+        row.className = "flex items-center gap-3 border rounded-xl p-3 border-zinc-200 dark:border-zinc-800";
+        row.innerHTML = `
+          <img class="h-16 w-16 rounded-lg object-cover" src="${p.image}" alt="${p.title}" />
+          <div class="flex-1">
+            <div class="font-medium">${p.title}</div>
+            <div class="text-xs text-zinc-500">Qty: ${it.qty}</div>
+          </div>
+          <div class="font-semibold">${fmt(p.price*it.qty)}</div>
+          <div class="flex items-center ml-2 gap-1">
+            <button class="dec px-2 py-1 rounded border border-zinc-300 dark:border-zinc-700">−</button>
+            <button class="inc px-2 py-1 rounded border border-zinc-300 dark:border-zinc-700">+</button>
+            <button class="rem px-2 py-1 rounded border border-zinc-300 dark:border-zinc-700 text-red-600">x</button>
+          </div>`;
+        row.querySelector('.dec').onclick = ()=>{ it.qty=Math.max(1,it.qty-1); setCart(cart); renderCart(); };
+        row.querySelector('.inc').onclick = ()=>{ it.qty+=1; setCart(cart); renderCart(); };
+        row.querySelector('.rem').onclick = ()=>{ const c = cart.filter(x=>x.id!==it.id); setCart(c); renderCart(); };
+        cartWrap.appendChild(row);
+      });
+      subtotalEl.textContent = fmt(sub);
+      updateCartCount();
+      updateWA();
+    }
+    function updateWA(){
+      const cart = getCart();
+      const lines = cart.map(it => {
+        const p = PRODUCTS.find(x=>x.id===it.id);
+        return `• ${p.title} × ${it.qty} = ${fmt(p.price*it.qty)}`;
+      }).join('%0A');
+      const note = notesEl.value ? `%0A%0ACustomization:%0A${encodeURIComponent(notesEl.value)}` : '';
+      const total = cart.reduce((s,it)=>{
+        const p = PRODUCTS.find(x=>x.id===it.id); return s + (p.price*it.qty);
+      },0);
+      document.getElementById('waBtn').href = `https://wa.me/${WA_NUMBER}?text=Hello%2C%20I'd%20like%20to%20order%3A%0A${lines}%0A%0ATotal%3A%20${encodeURIComponent(fmt(total))}${note}`;
+    }
+    notesEl.addEventListener('input', updateWA);
+    document.getElementById('clearCart').addEventListener('click', ()=>{ localStorage.removeItem('cc_cart_simple'); renderCart(); });
+
+    // Cart drawer shortcut
+    document.getElementById('openCart').addEventListener('click', ()=>{
+      document.getElementById('cart').scrollIntoView({behavior:'smooth'});
+    });
+
+    // Init
+    document.getElementById('year').textContent = new Date().getFullYear();
+    render();
+    updateCartCount();
+  </script>
+</body>
+</html>
